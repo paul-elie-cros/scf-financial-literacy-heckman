@@ -1,0 +1,494 @@
+\documentclass{article}
+
+% ----- Encoding and language -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\graphicspath{{../results/}}  % figures produced by scf_heckman.R
+
+% ----- 2 cm margins -----
+\usepackage[margin=2cm]{geometry}
+
+% ----- Times New Roman font (or equivalent) -----
+\usepackage{mathptmx} 
+
+% ----- Double line spacing -----
+\usepackage{setspace}
+\doublespacing
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{lscape}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{multirow}
+
+
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering 
+    
+    \vspace*{2cm}
+    
+    {\Huge \bfseries Brain vs. Portfolio: Beyond Income \par}
+    \vspace{0.5cm}
+    {\Large How the Financial Knowledge Gap Shapes Households' Risky Portfolios \par}
+    
+    \vspace{2cm} 
+    
+    {\Large \textbf{Group 13} \par}
+    \vspace{0.5cm}
+    {\large Paul Cros, Lucas Loubet, Gustave Dignac \par}
+    
+    \vspace{1cm} 
+    
+    {\large Master Economics \par}
+    \vspace{0.2cm}
+    {\large March 2026 \par}
+    
+    \vspace{2cm}
+
+
+    \begin{abstract}
+        \noindent This paper investigates the ``Participation Puzzle'' by examining whether households' financial risk-taking is driven more by objective financial capacity (income) or by subjective psychological perceptions. Using data from the 2022 Survey of Consumer Finances (SCF), we focus on the \textit{Knowledge Gap}, the standardized difference between self-assessed and actual financial literacy. To address the sample selection bias inherent in market participation, we implement a two-step Heckman model employing the fear of credit denial as an exclusion restriction, alongside a Tobit model for robustness. Our empirical results demonstrate that overconfidence is a remarkably powerful driver of both stock market entry and risk allocation. A magnitude comparison reveals that a one-standard-deviation increase in the Knowledge Gap has the equivalent economic impact on market participation and risk intensity as 92\% and 99\% decreases in wage income, respectively. Ultimately, we provide strong evidence supporting behavioral finance frameworks: money alone is insufficient for risk-taking if market confidence and understanding are lacking.
+    \end{abstract}
+
+    
+    \vfill 
+\end{titlepage}
+
+\newpage
+\pagenumbering{roman} 
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic} 
+\section{Introduction}
+
+According to 2022 SCF data, 63\% of American households do not own any stocks (a risky asset due to their volatility), whether directly or indirectly. This is what the literature calls the 'Participation Puzzle'. While classical theory predicts that everyone should invest to benefit from the risk premium and thus be able to consume more in the future, Campbell (2006) qualifies this lack of participation as a structural investment mistake. The problem is therefore to understand why financial risk-taking varies so much between similar households (who nonetheless have the same income level). Traditionally, following Merton (1969), it is mainly wealth that determines risk-taking and market entry. Households seek to optimize their wealth to smooth their consumption throughout their life cycle. In principle, a high income increases the capacity to absorb losses, which should push households to invest to benefit from the risk premium (therefore high income implies market participation). However, the data show a heterogeneity that models based only on wealth fail to explain. It seems therefore that salary is an incomplete indicator.
+
+This is why the focus is shifted from simple financial capacity (salary) toward psychology. While Lusardi and Mitchell (2014) showed that the level of financial knowledge (what people really know) is determinant, the current approach suggests that the perception of this knowledge is just as crucial. The objective of this work is to show that beyond simple salary, it is primarily the individual's psychology that explains whether they dare to invest or not and their risk exposure if they invest. The study focuses on the 'Knowledge GAP', which calculates the gap between what a person thinks they know and their actual knowledge in finance, indicating if the person overestimates or underestimates themselves. Instead of looking only at the financial side (portfolio), psychology (brain) is analyzed as the factor that will push a household to choose risky assets rather than leaving their savings in safe accounts. The research question is therefore whether the Knowledge GAP explains the share of risky assets in a portfolio better than simple household income.
+
+To verify this, a two-step Heckman model is used. This allows for the separation of the fact of entering the stock market (Selection) from the amount placed there in risky assets (Allocation). This method allows for the correction of the selection bias that would bias the results. The fear of credit is used as an exclusion variable between the first and the second step. Finally, a Tobit model is also used as a robustness check to verify that conclusions and results remain stable with another estimation method. This method leads to results that confirm that the investor's psychology is the main driver of risk-taking. The results show that the GAP is a much more powerful driver than income, and this at two levels. First, for market entry, a variation of one standard deviation of the GAP is equivalent to a 92\% decrease in salary. But it is especially on the intensity of risk (the share of stocks in the portfolio) that the effect is the strongest: once the selection bias is corrected by the Heckman model, this impact rises to 99\%. It is therefore found that salary plays a much weaker role than the Knowledge GAP in explaining risk-taking among active investors. In the end, this proves that money alone is not enough to take risks if confidence and understanding of the market are missing.
+
+\clearpage
+
+\section{Literature review}
+The study of risky asset holdings by households is a central theme in behavioral finance, as it highlights the differences between classic theoretical models and the behaviors observed in the data. This section presents the main theoretical frameworks that serve as the basis for the analysis, from the rational agent model to cognitive factors.
+
+From a theoretical point of view, the study of the financial behavior of households relies on the rational agent model of Merton (1969). In this framework, risk-taking is directly linked to the individual's wealth: the more resources an individual has, the more they can absorb potential losses. Thus, income and wealth play a central role in the decision to invest to benefit from the market risk premium. As a result, two individuals with a similar income should have almost the same investment behaviors and accept a similar level of risk in order to smooth their consumption over time.
+
+However, the observation of real data often contradicts this purely financial view. This is what the literature calls the "Participation Puzzle". As observed in the SCF 2022, a large majority of households (63\%) stay away from the stock market. Campbell (2006) emphasizes that this lack of participation is a structural "investment mistake". The major problem is that models based only on wealth fail to explain why, at an identical income, some households make totally different risk exposure choices. This shows that salary is an incomplete indicator and that psychological and cognitive factors must be explored to understand this heterogeneity.
+
+To solve this problem, part of the literature has focused on the role of knowledge. Lusardi and Mitchell (2014) show that the level of financial literacy, the real understanding of financial concepts, is an important determinant of market participation. This work is an extension of this literature, but with an important nuance. Beyond what individuals actually know, the perception they have of their knowledge can also influence their behavior. By focusing on the Knowledge Gap, the gap between subjective knowledge (what is thought to be known) and objective literacy (what is actually known). It is sought to show that cognitive and psychological factors play an important role in the investment decision. Thus, investment does not depend only on income, but also on the confidence and understanding that individuals have of the market.
+
+\section{Data}
+The analysis is based on the 2022 Survey of Consumer Finances (SCF). It is a triennial cross-sectional survey that uses a dual-frame sampling design to oversample the wealthiest households, which improves the measurement of financial assets, particularly for those at the top of the wealth distribution. This dataset is specifically appropriate for the research question as it provides the most detailed and precise measurement of household risky assets available in the United States. The sample is representative of American households for the year 2021, capturing the "post-shock" dynamics of the period.
+
+Moreover, to ensure the database is well treated and to guarantee the reliability of the estimates, several specific adjustments were performed. First, the estimation accounts for the survey’s complex design, notably by using the multiple implicates (5 imputations) provided by the SCF. This was done to handle missing observations and ensure the statistical validity of the financial data. Regarding the functional forms, the Log Wage and Log Debt variables are transformed by the inverse hyperbolic sine (asinh); this allows zero or negative values for households with no income or negative net worth to be handled while keeping an interpretation close to that of a natural logarithm. Finally, sample selection was carefully accounted for by recognizing that 63\% of households in the sample do not own any risky assets. This specific data structure is central to the decision to move away from a simple linear regression and justifies the more complex econometric framework presented in the next section.
+
+Regarding variable definitions, market participation (Selection Y) is first studied, which is a binary variable equal to 1 if the household holds risky assets, such as stocks or mutual funds, and 0 otherwise. The focus is then placed on the main dependent variable, the Risky Ratio (Outcome Y); this variable is continuous, ranging between 0 and 1, and represents the exact share of total financial assets invested in risky assets for households that have passed the first stage. The main explanatory variable of the analysis is the Knowledge Gap, which is calculated as the mathematical difference between the standardized subjective knowledge score (Z-score) and the objective literacy score. To ensure the model is properly identified, the Fear of Credit Denial dummy is introduced as the restriction exclusion, which equals 1 if the household feared being denied credit and therefore did not apply in the past 12 months.
+
+Finally, to isolate the effect of the GAP, a comprehensive set of control variables is added. Continuous controls such as Age, the number of siblings, and subjective life expectancy, which measures the self-reported probability of living to a specific target age, are included. Demographic dummies are also incorporated, specifically the gender of the head of household, poor health status (reported as fair or poor), and family structure divided into four categories reflecting couple or single status with or without children. To capture behavioral and psychological traits, smoking status (as a proxy for time preference), financial learning (indicating if the respondent is self-taught through magazines or the internet rather than using a banker), five dummies for the planning horizon ranging from the "next few months" to "more than 10 years", and economic expectations regarding the 5-year U.S. outlook are accounted for.
+
+\textbf{Summary Statistics:} See Table \ref{tab:desc_continue} and Table \ref{tab:desc_cat} 
+
+\section{Econometric Methodology}
+
+\subsection{The Naive OLS Model and the Main Variable}
+
+Initially, an Ordinary Least Squares (OLS) model is estimated to evaluate the impact of household characteristics on the share of wealth allocated to risky assets. The explanatory variable of interest at the core of this analysis is the \textit{Knowledge Gap}. The baseline equation of the naive model is defined as follows:
+
+\begin{equation}
+    Risky Ratio_i = \beta_0 + \beta_1 Knowledge\_Gap_i + \gamma X_i + \epsilon_i
+\end{equation}
+
+Where $Risky Ratio_i$ represents the share of the portfolio invested in risky assets for individual $i$ who participates on the stock market, $X_i$ is the vector of sociodemographic and financial control variables, and $\epsilon_i$ is the usual error term.
+
+The \textit{Knowledge Gap} variable is constructed to measure the difference between individuals' perception of their own financial knowledge and their actual knowledge. The respondents were asked to rate their own financial knowledge from 0 to 10 (perception of financial knowledge). For their actual knowledge, they were asked three financial questions and got a grade out of 3. Because the grading scales were not the same, this variable is calculated as the standardized difference between the subjective financial literacy score (self-assessed) and the objective score (measured by answers to a financial quiz). 
+Its values are interpreted as follows:
+\begin{itemize}
+    \item \textbf{A positive value} indicates overconfidence (actual skills are overestimated).
+    \item \textbf{A negative value} signals a lack of confidence (actual skills are underestimated).
+    \item \textbf{A value of zero} reflects a well-calibrated perception.
+\end{itemize}
+
+
+
+\begin{figure}[htbp]
+    \centering
+     \includegraphics[width=0.6\textwidth]{Figure_1_Knowledge_Gap.png}
+    \caption{Distribution of the Knowledge Gap}
+    \label{fig:knowledge_gap}
+\end{figure}
+
+\subsection{The Selection Problem}
+
+The estimation of the previous equation using the OLS method raises a major econometric issue: sample selection bias. Indeed, the variable $RiskyRatio_i$ is only observed for households that have previously made the decision to participate in the stock market (for the others, it is censored at zero). 
+
+This self-selection problem has been widely documented. For instance, Gálvez (2023) highlights the heterogeneity of portfolio choices and addresses this bias using an advanced quantile selection model. However, this econometric approach relies fundamentally on the exploitation of longitudinal panel data (such as the PSID) to isolate persistent shocks from transitory ones over time. Since the present analysis is based on the 2022 Survey of Consumer Finances (SCF), which is a cross-sectional database, the application of a dynamic panel model is technically impossible. Therefore, to address this participation bias, two approaches are used: the two-step Heckman selection model and the Tobit model.
+
+\subsection{The Two-Step Heckman Model}
+
+In order to correct the self-selection bias, the Heckman (1979) model is implemented. This method separates the investment decision into two distinct processes:
+
+\paragraph{Step 1: The Selection Equation (Participation)}
+The probability that a household enters the stock market (extensive margin) is estimated using a Probit model. The selection equation is written as:
+
+\begin{equation}
+    P(Participation_i = 1 | Z_i) = \Phi(\alpha_1 fear\_credit\_denial_i + \alpha X_i)
+\end{equation}
+
+Where $\Phi(\cdot)$ represents the cumulative distribution function of the standard normal distribution, and $Z_i$ denotes the full vector of explanatory variables for the selection stage (i.e., $Z_i = [fear\_credit\_denial_i, X_i]$). For the model to be properly identified, an exclusion restriction must be introduced. An exclusion restriction that influences the probability of a household to participate in the stock market but that has no impact on the risk allocation once the bias is removed. The variable $fear\_credit\_denial_i$ is selected to do so. A household that fears so much to get a credit rejected that they don't even ask for one, needs to find money elsewhere and may be led to participate in the stock market. But, once in the market this would have no influence on the risk allocation. 
+
+\paragraph{The Link Between the Two Steps: The Inverse Mills Ratio (IMR)}
+Based on the results of step 1, the Inverse Mills Ratio (IMR, or $\lambda$) is calculated for each observation. This ratio is defined as the quotient between the probability density function $\phi(\cdot)$ and the cumulative distribution function $\Phi(\cdot)$ of the standard normal distribution, evaluated according to the predictions of the selection equation ($\hat{Z}_i$):
+
+\begin{equation}
+    \lambda_i = \frac{\phi(\hat{Z}_i)}{\Phi(\hat{Z}_i)}
+\end{equation}
+
+This ratio mathematically captures the unobserved probability related to the market participation decision.
+
+\paragraph{Step 2: The Outcome Equation (Allocation)}
+An OLS regression is then applied to the sub-sample of market participants to estimate the share allocated to risky assets (intensive margin). The IMR calculated in the previous step is included as an additional control variable, while the exclusion restriction is excluded. The final equation is written as:
+
+\begin{equation}
+    Risky Ratio_i | (Participation_i = 1) = \beta_1 Knowledge\_Gap_i + \beta X_i + \theta \lambda_i + u_i
+\end{equation}
+
+The inclusion of the parameter $\lambda_i$ captures and controls all the unobservable factors through the selection. This allows the removal of the bias in the estimators and to make the coefficient of interest $\beta_1$ unbiased and consistent.
+
+\subsection{The Tobit Model and Corner Solutions}
+
+In addition, and as a robustness test, a Tobit model is estimated to address the censored nature of the dependent variable. The Tobit model interprets these zeros not as a distinct self-selection process, but as \textbf{corner solutions} arising from a constrained optimization problem.
+
+This model relies on the definition of an unobservable latent variable, $Risky Ratio_i^*$, which represents the investment propensity or the theoretical optimal share desired by the household:
+
+\begin{equation}
+    Risky Ratio_i^* = \gamma_1 Knowledge\_Gap_i + \gamma X_i + v_i
+\end{equation}
+
+This latent variable can mathematically take negative values, which is a total economic nonsense, a household is technically incapable of investing a negative amount of money in the stock market. Because market constraints prohibit this position for the majority of households, the invested share is materially bounded at the lower limit of zero. The actually observed allocation is therefore constrained and defined by:
+
+\begin{equation}
+    Risky Ratio_i = \max(0, Risky Ratio_i^*)
+\end{equation}
+
+Thus, zero values are treated econometrically as optimal choices hitting a physical constraint (corner solutions). 
+
+The fundamental difference between this approach and the Heckman model lies in the restrictions imposed on the decision-making process. The Tobit model strongly postulates that the same factors, with exactly the same magnitude (the same coefficients), determine both the probability of crossing the zero threshold (the extensive margin) and the share of wealth invested beyond this threshold (the intensive margin). Whereas, the Heckman model splits these two decisions through two distinct econometric equations. Hence, the same variables may have different impacts depending on whether Tobit model's view or Heckman one is used. The joint use of these two methods ensures the robustness of the results obtained regarding the impact of the \textit{Knowledge Gap}.
+
+
+\section{Empirical Results: GAP vs Income}
+
+\subsection{Main Results}
+
+\subsubsection{Baseline OLS and the Knowledge Gap}
+As a preliminary step, a naive Ordinary Least Squares (OLS) regression is estimated to assess the direct impact of the \textit{Knowledge Gap} (overconfidence) on the risky asset ratio. The baseline OLS results (see Appendix, Table \ref{tab:main_results}) indicate a negative and statistically significant relationship (coefficient of -0.040, significant at the 5\% level). Formally, ceteris paribus, a one-standard-deviation increase in the Knowledge Gap is associated with a 4.0 percentage point decrease in the share of wealth allocated to risky financial assets. However, this naive approach fails to account for the unobserved characteristics driving the initial decision to enter the stock market, leading to potential selection bias.
+
+\subsubsection{Validation of the Heckman Selection Model and IMR Interpretation}
+To correct for this bias, the two-step Heckman model is employed, and its validity is  supported by the empirical data. First, the chosen exclusion restriction \textit{fear of credit} denial is significant in the selection equation (coefficient of 0.452 at the 1\% level; see Appendix, Table \ref{tab:main_results}). This confirms its relevance as a determinant of stock market participation. 
+
+Second, the Inverse Mills Ratio (IMR) is positive and statistically significant (0.318 at the 5\% level, as reported in Appendix, Table \ref{tab:main_results}) in the outcome equation. The formal significance of this parameter confirms the presence of sample selection bias, justifying the Heckman two-step process over a naive OLS. Economically, the positive sign implies a positive correlation ($\rho > 0$) between the error terms of the selection and the outcome equation. This indicates that unobserved characteristics making a household more likely to enter the market also positively influence the share of wealth allocated to risky assets. 
+
+\subsubsection{The Impact of Overconfidence on Market Entry and Allocation}
+The Heckman model allows for a precise decomposition of the \textit{Knowledge Gap}'s effect. In the extensive margin (market entry Probit stage), the coefficient for the \textit{Knowledge Gap} is positive (0.082) and significant at the 10\% level.Everything else being equal, overconfident households are more likely to overcome the entry barriers of the stock market. 
+
+However, in the intensive margin (allocation stage), the coefficient becomes negative and significant (-0.030 at the 10\% level). The formal interpretation is as follows: conditional on market participation and holding all other variables constant, a one-standard-deviation increase in the Knowledge Gap decreases the share of financial wealth allocated to risky assets by 3.0 percentage points. This reflects a lower overall risk-taking behavior post-entry, suggesting that these households maintain a more conservative portfolio structure relative to their total wealth.
+
+\subsubsection{Time Preference: Smoking as a Behavioral Proxy}
+To capture intertemporal preferences, household smoking behavior is introduced as a proxy. Following the framework established by Munasinghe and Sicherman (2006) in \textit{"Why Do Dancers Smoke?"}, smoking indicates a higher personal discount rate and a present-biased time preference. The empirical results (detailed in Appendix, Table \ref{tab:main_results}) show that the \textit{Non-smoking Household} variable has a significant negative effect on market entry (-0.242 at the 1\% level). Holding all else constant, being a non-smoking household significantly decreases the latent probability of stock market participation compared to smoking households, reflecting a complex interplay between health habits and financial barriers.
+
+\subsubsection{Interaction Effects}
+The effect of the Knowledge Gap depends on a household's time preferences and access to financial advice. The interaction between the \textit{Knowledge Gap} and formal financial learning (\textit{Gap $\times$ Financial Learning}) is significantly negative (-0.083 at the 5\% level) in the selection stage (Appendix, Table \ref{tab:main_results}). Ceteris paribus, receiving formal financial advice mitigates the pure overconfidence effect driving market entry. 
+
+However, the interaction between the \textit{Knowledge Gap} and non-smoking households (\textit{Gap $\times$ Non-Smoking}) is positive (0.061 at the 1\% level) and highly significant in the allocation stage. Formally, conditional on market participation and holding all else constant, overconfident non-smokers allocate 6.1 percentage points more of their wealth to risky assets than overconfident smokers. This proves that individuals with long-term time preferences exhibit a stronger propensity to assume risk once in the market.
+
+\subsubsection{Planning Horizon: Heckman vs. Tobit Comparison}
+The variable measuring the financial planning horizon demonstrates the methodological flaw of the Tobit model in this context. A very short planning horizon (\textit{Next few months}) has a significant positive coefficient (0.494 at the 1\% level) on the probability of entering the market. However, the Heckman outcome equation reveals that once this participation barrier is crossed, a short horizon has no significant effect on the actual share allocated to risky assets (0.083, not significant). The Tobit model merges these two different dynamics, displaying a negative coefficient (-0.184 at the 1\% level) for the overall ratio (see Appendix, Table \ref{tab:main_results}). This highlights the necessity of dissociating the participation decision from the allocation decision.
+
+\subsubsection{Merton's Portfolio Theory and the Income Paradox}
+According to Merton's (1969) standard point of view regarding financial theory, under Constant Relative Risk Aversion (CRRA), the optimal share of wealth invested in risky assets should be independent of the investor's total wealth or income. The empirical results reject this theoretical prediction (Appendix, Table \ref{tab:main_results}). \textit{Log Wage Income} is negative and significant in the allocation equation (-0.004 at the 5\% level). Formally, conditional on market participation and holding all else constant, a 1\% increase in wage income is associated with a lower share of wealth allocated to risky assets. As income increases, households reduce their proportional risk-taking, opting for broader diversification. This demonstrates the limitations of classical models and recalls the broader "participation puzzle" documented by Campbell (2006).
+
+\subsection{Magnitude Comparison: GAP vs. Income}
+
+\subsubsection{Theoretical Context: Participation Puzzle vs. Financial Literacy}
+The significance of income in predicting stock market participation is deeply rooted in the literature (Campbell, 2006). But, recent behavioral finance literature (Lusardi and Mitchell, 2014) emphasizes the critical role of financial literacy and cognitive biases in shaping household portfolios. To determine which framework dominates empirically, we compare the economic magnitudes of Income and the \textit{Knowledge Gap}.
+
+\subsubsection{Calculation of Average Marginal Effects (AME)}
+Comparing raw coefficients between continuous and categorical variables across non-linear models (such as the Probit selection stage) can be misleading. Therefore, Average Marginal Effects (AME) are computed. For a continuous variable $X_k$, the marginal effect for a single observation $i$ in a Probit model is given by the partial derivative of the probability with respect to $X_{ik}$:
+
+$$ \frac{\partial P(Y_i = 1 | X_i)}{\partial X_{ik}} = \phi(X_i'\beta)\beta_k $$
+
+Where $\phi(\cdot)$ is the probability density function of the standard normal distribution. The AME is then computed by taking the arithmetic mean of these individual marginal effects across the entire sample of size $N$:
+
+$$ AME_k = \frac{1}{N} \sum_{i=1}^{N} \phi(X_i'\beta)\beta_k $$
+
+This provides a standardized measure of economic significance, representing the average percentage point change in the dependent probability holding all else constant.
+
+\subsubsection{Comparing Economic Significance}
+\setcounter{table}{3}
+\begin{table}[htbp]
+    \centering
+    \caption{Average Marginal Effects (AME) on the allocation of risky assets}
+    \label{tab:ame_results}
+    \begin{tabular}{lccc}
+        \toprule
+        & \begin{tabular}[c]{@{}c@{}}Participation \\ (Probit)\end{tabular} 
+        & \begin{tabular}[c]{@{}c@{}}Intensity \\ (OLS \\ Heckman)\end{tabular} 
+        & \begin{tabular}[c]{@{}c@{}}Global \\ Effect \\ (Tobit)\end{tabular} \\
+        \midrule
+        \begin{tabular}[c]{@{}l@{}}Knowledge \\ Gap\end{tabular} 
+        & $0.013^{**}$ & $0.020^{***}$ & $-0.013^{*}$ \\
+        & $(0.005)$ & $(0.007)$ & $(0.008)$ \\[1.5ex]
+        Log(Revenu) 
+        & $-0.005^{***}$ & $-0.004^{**}$ & $0.006^{***}$ \\
+        & $(0.002)$ & $(0.002)$ & $(0.002)$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The AME analysis reveals striking results regarding the true economic weight of behavioral biases compared to classical economic variables. Because the income variable is log-transformed in our models, the relative economic weight of the \textit{Knowledge Gap} compared to the wage can be precisely quantified via the ratio of their Average Marginal Effects using the following salary equivalence formula:
+
+$$ \%\Delta Salary = \left( 1 - \exp\left[\frac{AME_{GAP}}{AME_{ln(Wage)}}\right] \right) \times 100 $$
+
+For the extensive margin (Probit participation), the computation yields $1 - \exp(0.013/-0.005) \approx 0.926$. A one-standard-deviation increase of GAP has the same impact on the probability of entering the stock market as a 92\% decrease in the wage. 
+
+Similarly, for the intensive margin (Heckman allocation), a one-standard-deviation increase of the GAP has the same impact on the risk-taking behaviors in the stock market as a 99\% decrease in the wage. It strongly corroborates the framework of Lusardi and Mitchell, proving that subjective financial perception is a primary driver of the equity market puzzle.
+
+\section{ Conclusion}
+The objective of the study was therefore to determine if, once in the market, the share of risky assets in household portfolios was dictated more by objective financial constraints (salary) or by subjective psychological perceptions (the Knowledge Gap). The results suggest that financial resources are not enough to explain risk-taking. While a high salary increases the capacity to save, it is the Knowledge Gap and specifically overconfidence that seems to influence the way these savings are allocated between risky assets and more secure investments. A significant non-linearity is also observed in this relationship. A very high level of overconfidence strongly increases the probability of market participation.
+
+However, the study has certain limits. First, the use of cross-sectional data from the 2022 SCF does not allow for the identification of dynamic causality. A situation is simply observed at a given moment, rather than an evolution of portfolios over the long term. Next, the year 2022 corresponds to a particular context marked by the post-COVID period, with sometimes high savings and investment behaviors that may have been temporarily modified. These elements can therefore influence the results. Furthermore, the exclusion restriction (fear of credit denial) has certain limits. It is possible that it has a direct effect on investment intensity, and not only on the decision to participate, which could bias the estimates. Finally, the Risky Ratio variable itself carries a certain ambiguity. A low ratio can reflect either a decrease in risky assets or, on the contrary, an increase in safe assets, which makes the interpretation of risk intensity more delicate.
+
+Finally, there are several extensions to this work. For example, it could be interesting to study the possible substitution effect between risky financial assets and real assets like real estate, in order to have a more complete view of household wealth. Moreover, new data from new SCF studies could allow for work on panel data and thus better distinguish structural effects from effects related to the particular economic context of the period studied. Lastly, it could also be relevant to separate directly held shares from investments made via index funds or ETFs. This separation would allow for analyzing if the Knowledge Gap influences active stock picking and more passive market participation differently.
+
+By showing that overconfidence is a stronger driver than income, the results support the behavioral framework developed by Lusardi and Mitchell (2014) and suggest that the Participation Puzzle described by Campbell (2006) reflects not only financial constraints but also psychological factors. In conclusion, the findings indicate that while income determines households’ financial capacity, the Knowledge Gap plays a central role in explaining the decision to allocate savings toward risky assets.
+\clearpage
+\section{References}
+
+\begin{description}
+    \item Campbell, J. Y. (2006), "Household Finance", \textit{The Journal of Finance}, 61 (4), 1553--1604
+    
+    \item Gálvez, J. (2023), "Household Portfolio Choices and Risk-Taking: A Quantile Selection Approach", \textit{TSE Working Paper}, n° 23-1425
+    
+    \item Heckman, J. J. (1979), "Sample Selection Bias as a Specification Error", \textit{Econometrica}, 47 (1), 153--161
+    
+    \item Lusardi, A., and Mitchell, O. S. (2014), "The Economic Importance of Financial Literacy: Theory and Evidence", \textit{Journal of Economic Literature}, 52 (1), 5--44
+    
+    \item Merton, R. C. (1969), "Lifetime Portfolio Selection under Uncertainty: The Continuous-Time Case", \textit{The Review of Economics and Statistics}, 51 (3), 247--257
+    
+    \item Munasinghe, L., and Sicherman, N. (2006), "Why Do Dancers Smoke? Time Preference, Occupational Choice, and Wage Growth", \textit{Health Economics}, 15 (10), 1069--1085
+\end{description}
+
+\clearpage
+
+\section{Appendix}
+
+\setcounter{table}{0}
+
+\begin{table}[htbp] 
+\centering
+\renewcommand{\arraystretch}{0.85} 
+
+
+\caption{\label{tab:desc_continue}Descriptive Statistics: Continuous Variables (pooled over 5 imputations)}
+\resizebox{\linewidth}{!}{%
+\fontsize{6}{9}\selectfont
+\begin{tabular}[t]{>{\raggedright\arraybackslash}p{9em}rrrrrrrrr>{\centering\arraybackslash}p{2cm}}
+\toprule
+\multicolumn{2}{c}{ } & \multicolumn{2}{c}{Central Tendency} & \multicolumn{5}{c}{Dispersion} & \multicolumn{2}{c}{Distribution} \\
+\cmidrule(l{3pt}r{3pt}){3-4} \cmidrule(l{3pt}r{3pt}){5-9} \cmidrule(l{3pt}r{3pt}){10-11}
+Variable & N & Mean & Median & SD & Min & P25 & P75 & Max & IQR & Distribution\\
+\midrule
+\textbf{Log Wage Income} & 4595 & 8.416 & 11.416 & 5.649 & -0.937 & 0.000 & 12.456 & 17.914 & 12.456 &
+\begin{tikzpicture}[baseline=-0.5ex]
+  \fill[gray!60] (0cm, 0) rectangle (0.15cm, 0.565cm);
+  \fill[gray!60] (0.75cm, 0) rectangle (0.9cm, 0.057cm);
+  \fill[gray!60] (0.9cm, 0) rectangle (1.05cm, 0.563cm);
+  \fill[gray!60] (1.05cm, 0) rectangle (1.2cm, 0.6cm);
+  \fill[gray!60] (1.2cm, 0) rectangle (1.35cm, 0.067cm);
+  \draw[red!70!black, line width=0.4pt] (0.983cm, 0) -- (0.983cm, 0.6cm);
+\end{tikzpicture}\\
+\textbf{Log Total Debt} & 4595 & 8.661 & 10.968 & 5.577 & 0.000 & 0.000 & 12.980 & 19.337 & 12.980 &
+\begin{tikzpicture}[baseline=-0.5ex]
+  \fill[gray!60] (0cm, 0) rectangle (0.15cm, 0.531cm);
+  \fill[gray!60] (0.3cm, 0) rectangle (0.45cm, 0.026cm);
+  \fill[gray!60] (0.45cm, 0) rectangle (0.6cm, 0.081cm);
+  \fill[gray!60] (0.6cm, 0) rectangle (0.75cm, 0.18cm);
+  \fill[gray!60] (0.75cm, 0) rectangle (0.9cm, 0.38cm);
+  \fill[gray!60] (0.9cm, 0) rectangle (1.05cm, 0.6cm);
+  \fill[gray!60] (1.05cm, 0) rectangle (1.2cm, 0.17cm);
+  \fill[gray!60] (1.2cm, 0) rectangle (1.35cm, 0.023cm);
+  \draw[red!70!black, line width=0.4pt] (0.851cm, 0) -- (0.851cm, 0.6cm);
+\end{tikzpicture}\\
+\textbf{Number of Siblings} & 4595 & 2.462 & 2.000 & 1.740 & 0.000 & 1.000 & 4.000 & 6.000 & 3.000 &
+\begin{tikzpicture}[baseline=-0.5ex]
+  \fill[gray!60] (0cm, 0) rectangle (0.125cm, 0.217cm);
+  \fill[gray!60] (0.125cm, 0) rectangle (0.25cm, 0.6cm);
+  \fill[gray!60] (0.375cm, 0) rectangle (0.5cm, 0.557cm);
+  \fill[gray!60] (0.625cm, 0) rectangle (0.75cm, 0.347cm);
+  \fill[gray!60] (0.875cm, 0) rectangle (1cm, 0.221cm);
+  \fill[gray!60] (1.125cm, 0) rectangle (1.25cm, 0.152cm);
+  \fill[gray!60] (1.375cm, 0) rectangle (1.5cm, 0.216cm);
+  \draw[red!70!black, line width=0.4pt] (0.5cm, 0) -- (0.5cm, 0.6cm);
+\end{tikzpicture}\\
+\textbf{Age} & 4595 & 54.469 & 56.000 & 16.190 & 18.000 & 42.000 & 67.000 & 95.000 & 25.000 &
+\begin{tikzpicture}[baseline=-0.5ex]
+  \fill[gray!60] (0cm, 0) rectangle (0.094cm, 0.018cm);
+  \fill[gray!60] (0.094cm, 0) rectangle (0.188cm, 0.146cm);
+  \fill[gray!60] (0.188cm, 0) rectangle (0.282cm, 0.245cm);
+  \fill[gray!60] (0.282cm, 0) rectangle (0.376cm, 0.331cm);
+  \fill[gray!60] (0.376cm, 0) rectangle (0.47cm, 0.402cm);
+  \fill[gray!60] (0.47cm, 0) rectangle (0.564cm, 0.427cm);
+  \fill[gray!60] (0.564cm, 0) rectangle (0.658cm, 0.432cm);
+  \fill[gray!60] (0.658cm, 0) rectangle (0.752cm, 0.453cm);
+  \fill[gray!60] (0.752cm, 0) rectangle (0.846cm, 0.546cm);
+  \fill[gray!60] (0.846cm, 0) rectangle (0.94cm, 0.6cm);
+  \fill[gray!60] (0.94cm, 0) rectangle (1.034cm, 0.495cm);
+  \fill[gray!60] (1.034cm, 0) rectangle (1.128cm, 0.389cm);
+  \fill[gray!60] (1.128cm, 0) rectangle (1.222cm, 0.27cm);
+  \fill[gray!60] (1.222cm, 0) rectangle (1.316cm, 0.134cm);
+  \fill[gray!60] (1.316cm, 0) rectangle (1.41cm, 0.055cm);
+  \fill[gray!60] (1.41cm, 0) rectangle (1.504cm, 0.023cm);
+  \draw[red!70!black, line width=0.4pt] (0.742cm, 0) -- (0.742cm, 0.6cm);
+\end{tikzpicture}\\
+\textbf{Knowledge Gap} & 4595 & 0.000 & -0.165 & 1.262 & -4.658 & -0.756 & 0.591 & 3.902 & 1.348 &
+\begin{tikzpicture}[baseline=-0.5ex]
+  \fill[gray!60] (0.167cm, 0) rectangle (0.334cm, 0.019cm);
+  \fill[gray!60] (0.334cm, 0) rectangle (0.501cm, 0.055cm);
+  \fill[gray!60] (0.501cm, 0) rectangle (0.668cm, 0.347cm);
+  \fill[gray!60] (0.668cm, 0) rectangle (0.835cm, 0.6cm);
+  \fill[gray!60] (0.835cm, 0) rectangle (1.002cm, 0.582cm);
+  \fill[gray!60] (1.002cm, 0) rectangle (1.169cm, 0.294cm);
+  \fill[gray!60] (1.169cm, 0) rectangle (1.336cm, 0.092cm);
+  \fill[gray!60] (1.336cm, 0) rectangle (1.503cm, 0.033cm);
+  \draw[red!70!black, line width=0.4pt] (0.789cm, 0) -- (0.789cm, 0.6cm);
+\end{tikzpicture}\\
+\textbf{Subjective Life Exp.} & 4595 & 85.471 & 85.000 & 11.002 & 40.000 & 80.000 & 90.000 & 150.000 & 10.000 &
+\begin{tikzpicture}[baseline=-0.5ex]
+  \fill[gray!60] (0.136cm, 0) rectangle (0.272cm, 0.023cm);
+  \fill[gray!60] (0.272cm, 0) rectangle (0.408cm, 0.121cm);
+  \fill[gray!60] (0.408cm, 0) rectangle (0.544cm, 0.403cm);
+  \fill[gray!60] (0.544cm, 0) rectangle (0.68cm, 0.6cm);
+  \fill[gray!60] (0.68cm, 0) rectangle (0.816cm, 0.305cm);
+  \fill[gray!60] (0.816cm, 0) rectangle (0.952cm, 0.029cm);
+  \draw[red!70!black, line width=0.4pt] (0.612cm, 0) -- (0.612cm, 0.6cm);
+\end{tikzpicture}\\
+\textbf{Risky Asset Ratio} & 4595 & 0.120 & 0.000 & 0.227 & 0.000 & 0.000 & 0.132 & 0.999 & 0.132 &
+\begin{tikzpicture}[baseline=-0.5ex]
+  \fill[gray!60] (0cm, 0) rectangle (0.15cm, 0.6cm);
+  \fill[gray!60] (0.15cm, 0) rectangle (0.3cm, 0.042cm);
+  \fill[gray!60] (0.3cm, 0) rectangle (0.45cm, 0.038cm);
+  \fill[gray!60] (0.45cm, 0) rectangle (0.6cm, 0.037cm);
+  \fill[gray!60] (0.6cm, 0) rectangle (0.75cm, 0.031cm);
+  \fill[gray!60] (0.75cm, 0) rectangle (0.9cm, 0.019cm);
+  \fill[gray!60] (0.9cm, 0) rectangle (1.05cm, 0.018cm);
+  \fill[gray!60] (1.05cm, 0) rectangle (1.2cm, 0.015cm);
+  \fill[gray!60] (1.2cm, 0) rectangle (1.35cm, 0.012cm);
+  \fill[gray!60] (1.35cm, 0) rectangle (1.5cm, 0.01cm);
+  \draw[red!70!black, line width=0.4pt] (0cm, 0) -- (0cm, 0.6cm);
+\end{tikzpicture}\\
+\bottomrule
+\multicolumn{11}{l}{\rule{0pt}{1em}\textit{Notes:} Avg over 5 imputations. Wage and debt are transformed using asinh. Histograms from imp 1, red line = median.}\\
+\end{tabular}
+}
+
+\vspace{0.8cm} 
+\caption{\label{tab:desc_cat}Descriptive Statistics: Categorical Variables (pooled over 5 imputations)}
+\fontsize{7}{9}\selectfont
+\begin{tabular}[t]{llrr @{\hspace{3em}} llrr}
+\toprule
+\textbf{Variable} & \textbf{Level} & \textbf{Freq(\%)} & \textbf{N} & \textbf{Variable} & \textbf{Level} & \textbf{Freq(\%)} & \textbf{N} \\
+\midrule
+\textbf{Fin. Learning} 
+& 0 (No)  & 48.4 & 2223 & \textbf{Planning Horiz.} & Few Months & 17.4 & 798 \\
+& 1 (Yes) & 51.6 & 2372 & & One Year   & 12.2 & 559 \\
+\cmidrule(r{3em}){1-4}
+\textbf{Smoking HH} 
+& 0 (No)  & 84.4 & 3879 & & 1--5 Years & 25.9 & 1192 \\
+& 1 (Yes) & 15.6 & 716  & & 6--10 Years & 26.7 & 1227 \\
+\cmidrule(r{3em}){1-4}
+\textbf{Sex of Head} 
+& Man   & 76.1 & 3497 & & > 10 Years & 17.8 & 818 \\
+\cmidrule{5-8}
+& Woman & 23.9 & 1098 & \textbf{Eco. Exp. (5y)} & Worse  & 30.4 & 1397 \\
+\cmidrule(r{3em}){1-4}
+\textbf{Health Status} 
+& Bad  & 25.7 & 1181 & & Same   & 41.8 & 1920 \\
+& Good & 74.3 & 3414 & & Better & 27.8 & 1278 \\
+\cmidrule(r{3em}){1-4} \cmidrule{5-8}
+\textbf{Credit Fear} 
+& 0 (No)  & 91.8 & 4216 & \textbf{Market Part.} & 0 (No)  & 63.4 & 2914 \\
+& 1 (Yes) & 8.2 & 379 & & 1 (Yes) & 36.6 & 1681 \\
+\cmidrule(r{3em}){1-4} \cmidrule{5-8}
+\multicolumn{4}{c}{} & \textbf{Family Struct.} & Single, w/ Child & 9.9 & 454 \\
+\multicolumn{4}{c}{} & & Single, No Child (<55) & 11.5 & 529 \\
+\multicolumn{4}{c}{} & & Single, No Child (55+) & 15.4 & 707 \\
+\multicolumn{4}{c}{} & & Married, w/ Child & 30.0 & 1377 \\
+\multicolumn{4}{c}{} & & Married, No Child & 33.3 & 1528 \\
+\bottomrule
+\end{tabular}
+
+\end{table} 
+
+\begin{table}[htbp]
+    \centering
+    \caption{\label{tab:main_results} Main Empirical Results: OLS, Tobit, and Heckman Models}
+
+    \begin{tabular}{l cccc}
+        \toprule
+        & \textbf{(1)} & \textbf{(2)} & \textbf{(3)} & \textbf{(4)} \\
+        \textbf{Variables} & \textbf{OLS} & \textbf{Tobit} & \textbf{\begin{tabular}[c]{@{}c@{}}Selection \\ (Probit)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Outcome \\ (Heckman)\end{tabular}} \\
+        \midrule
+        
+        \textbf{Knowledge Gap} & $-0.040^{**}$ & $-0.042^{**}$ & $0.082^{*}$ & $-0.030^{*}$ \\
+        & $(0.017)$ & $(0.020)$ & $(0.049)$ & $(0.018)$ \\[1ex]
+        
+        \textbf{Log Wage Income} & $-0.001$ & $0.006^{***}$ & $-0.018^{***}$ & $-0.004^{**}$ \\
+        & $(0.002)$ & $(0.002)$ & $(0.005)$ & $(0.002)$ \\[1ex]
+        
+        \textbf{Log Total Debt} & $-0.003^{**}$ & $0.003^{*}$ & $-0.013^{***}$ & $-0.005^{***}$ \\
+        & $(0.001)$ & $(0.002)$ & $(0.005)$ & $(0.002)$ \\[1ex]
+        
+        \textbf{Non-smoking Household} & $0.076^{***}$ & $0.120^{***}$ & $-0.242^{***}$ & $0.037$ \\
+        & $(0.020)$ & $(0.025)$ & $(0.062)$ & $(0.028)$ \\[1ex]
+        
+        \textbf{Gap $\times$ Financial Learning} & $0.002$ & $0.027^{*}$ & $-0.083^{**}$ & $-0.014$ \\
+        & $(0.012)$ & $(0.016)$ & $(0.039)$ & $(0.014)$ \\[1ex]
+        
+        \textbf{Gap $\times$ Non-smoking} & $0.055^{***}$ & $0.020$ & $0.040$ & $0.061^{***}$ \\
+        & $(0.018)$ & $(0.020)$ & $(0.049)$ & $(0.018)$ \\[1ex]
+        
+        \textbf{Horizon: Next few months} & $-0.002$ & $-0.184^{***}$ & $0.494^{***}$ & $0.083$ \\
+        & $(0.026)$ & $(0.032)$ & $(0.080)$ & $(0.052)$ \\[1ex]
+        
+        \textbf{Horizon: Next year} & $-0.027$ & $-0.156^{***}$ & $0.404^{***}$ & $0.043$ \\
+        & $(0.025)$ & $(0.032)$ & $(0.082)$ & $(0.043)$ \\[1ex]
+        
+        \textbf{Horizon: Next few years} & $0.003$ & $-0.090^{***}$ & $0.278^{***}$ & $0.054$ \\
+        & $(0.020)$ & $(0.028)$ & $(0.070)$ & $(0.033)$ \\[1ex]
+        
+        \textbf{Horizon: 5-10 years} & $-0.025$ & $-0.026$ & $0.056$ & $-0.013$ \\
+        & $(0.018)$ & $(0.027)$ & $(0.070)$ & $(0.019)$ \\[1ex]
+        
+        \midrule
+        \textbf{Credit Denied Fear (exclusion restriction)} & $0.004$ & $-0.167^{***}$ & $0.452^{***}$ & \\
+        & $(0.039)$ & $(0.040)$ & $(0.097)$ & \\[1ex]
+        
+        \textbf{Inverse Mills Ratio (IMR)} & & & & $0.318^{**}$ \\
+        & & & & $(0.156)$ \\
+        
+        \bottomrule
+        \multicolumn{5}{l}{\rule{0pt}{1.2em}\textit{Notes:} Standard errors in parentheses. $^{*} p < 0.1$, $^{**} p < 0.05$, $^{***} p < 0.01$. Wage and debt are transformed using asinh.} \\
+    \end{tabular}
+
+\end{table}
+\end{document}
+
