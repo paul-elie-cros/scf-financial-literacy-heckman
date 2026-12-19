@@ -73,7 +73,7 @@ From the repository folder:
 Rscript scf_heckman.R
 ```
 
-The script installs any missing package (`tidyverse`, `haven`, `modelsummary`, `knitr`, `mitools`, `AER`, `mice`, `broom`, `arrow`, `marginaleffects`), reads `data/` and writes the log, both tables and the figure to `results/`. It runs in about 20 seconds and reproduces the estimates in the log exactly. To compile the paper, run `pdflatex` twice in `report/`; the figure is read from `results/`.
+The script installs any missing package (`tidyverse`, `haven`, `modelsummary`, `knitr`, `mitools`, `AER`, `mice`, `broom`, `arrow`, `marginaleffects`), reads `data/` and writes the log, both tables and the figure to `results/`. It runs in about 20 seconds with R 4.6.2 (the latest release) and reproduces the estimates in the log exactly. To compile the paper, run `pdflatex` twice in `report/`; the figure is read from `results/`.
 
 ## Limits
 
